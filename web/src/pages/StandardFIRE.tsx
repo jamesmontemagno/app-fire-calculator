@@ -191,14 +191,14 @@ export default function StandardFIRE() {
                       </p>
                     </div>
                     <div className="rounded-control bg-surface-sunken p-3">
-                      <p className="text-xs text-content-muted">Baseline target balance</p>
+                      <p className="text-xs text-content-muted">Baseline target balance (today&apos;s dollars)</p>
                       <p className="mt-1 font-semibold text-content">{formatCurrency(baseline.fireNumber)}</p>
                     </div>
                   </div>
                   <div>
                     <p className="text-sm font-medium text-content">Frozen assumptions</p>
                     <p className="mt-1 text-sm text-content-muted">
-                      Age {baseline.inputs.currentAge}; retirement goal age {baseline.inputs.retirementAge}; savings {formatCurrency(baseline.inputs.currentSavings)}; income {formatCurrency(baseline.inputs.annualIncome)}/year; spending {formatCurrency(baseline.inputs.annualExpenses)}/year; contributions {formatCurrency(baseline.inputs.annualContribution)}/year; return {formatPercent(baseline.inputs.expectedReturn)}; inflation {formatPercent(baseline.inputs.inflationRate)}; withdrawal rate {formatPercent(baseline.inputs.withdrawalRate)}.
+                      Age {baseline.inputs.currentAge}; retirement goal age {baseline.inputs.retirementAge}; savings {formatCurrency(baseline.inputs.currentSavings)}; income {formatCurrency(baseline.inputs.annualIncome)}/year; spending {formatCurrency(baseline.inputs.annualExpenses)}/year; contributions {formatCurrency(baseline.inputs.annualContribution)}/year ({baseline.inputs.contributionGrowth === 'inflation' ? 'rising with inflation' : 'flat nominal'}); return {formatPercent(baseline.inputs.expectedReturn)}; inflation {formatPercent(baseline.inputs.inflationRate)}; withdrawal rate {formatPercent(baseline.inputs.withdrawalRate)}.
                     </p>
                   </div>
                   <div className="border-t border-border-subtle pt-3" aria-live="polite">

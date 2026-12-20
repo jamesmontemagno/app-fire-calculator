@@ -21,6 +21,9 @@ function decodeAge(value: number | string): number {
 function deriveFireAge(inputs: FIREInputs): number {
   const target = inputs.annualExpenses / inputs.withdrawalRate
   if (inputs.currentSavings >= target) return inputs.currentAge
+  if ((inputs.contributionGrowth ?? 'inflation') !== 'inflation') {
+    throw new Error('The closed-form fixture oracle only supports inflation-adjusted contributions.')
+  }
 
   const realReturn = (1 + inputs.expectedReturn) / (1 + inputs.inflationRate) - 1
   if (realReturn <= 0 && inputs.annualContribution <= 0) return Number.POSITIVE_INFINITY

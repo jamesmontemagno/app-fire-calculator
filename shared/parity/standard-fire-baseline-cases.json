@@ -3,7 +3,7 @@
     {
       "id": "standard-fire-baseline-unchanged-rounded",
       "description": "Pinning and comparing the same inputs preserves age and whole-dollar target rounding.",
-      "derivation": "The target is 48001 / 0.037 = 1297324.3243..., rounded to $1,297,324. With inflation-escalated contributions, real return is 1.07/1.03 - 1 = 0.0388349514563 and years = ln((24000 + target*realReturn)/(24000 + 100000*realReturn))/ln(1+realReturn) = 25.7526676671, so age 30 + years rounds to 55.8. Both sides use identical inputs, so both comparison deltas are zero.",
+      "derivation": "The target is 48001.02 / 0.04 = $1,200,025.50, rounded half away from zero to $1,200,026. With inflation-escalated contributions, real return is 1.07/1.03 - 1 = 0.0388349514563 and years = ln((24000 + target*realReturn)/(24000 + 100000*realReturn))/ln(1+realReturn) = 24.3842646065, so age 30 + years rounds to 54.4. Both sides use identical inputs, so both comparison deltas are zero.",
       "baseline": {
         "currentAge": 30,
         "retirementAge": 55,
@@ -12,8 +12,8 @@
         "annualIncome": 72000,
         "expectedReturn": 0.07,
         "inflationRate": 0.03,
-        "withdrawalRate": 0.037,
-        "annualExpenses": 48001,
+        "withdrawalRate": 0.04,
+        "annualExpenses": 48001.02,
         "contributionGrowth": "inflation"
       },
       "scenario": {
@@ -24,15 +24,15 @@
         "annualIncome": 72000,
         "expectedReturn": 0.07,
         "inflationRate": 0.03,
-        "withdrawalRate": 0.037,
-        "annualExpenses": 48001,
+        "withdrawalRate": 0.04,
+        "annualExpenses": 48001.02,
         "contributionGrowth": "inflation"
       },
       "expected": {
-        "baselineFireAge": 55.8,
-        "baselineTargetBalance": 1297324,
-        "scenarioFireAge": 55.8,
-        "scenarioTargetBalance": 1297324,
+        "baselineFireAge": 54.4,
+        "baselineTargetBalance": 1200026,
+        "scenarioFireAge": 54.4,
+        "scenarioTargetBalance": 1200026,
         "fireAgeDelta": 0,
         "targetBalanceDelta": 0
       }
