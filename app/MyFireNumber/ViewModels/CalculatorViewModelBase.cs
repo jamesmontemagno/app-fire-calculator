@@ -454,6 +454,12 @@ public abstract partial class CalculatorViewModelBase<TDraft> : ObservableObject
         }
     }
 
+    protected async Task<bool> RefreshLinkedProfileAndValidateAsync()
+    {
+        await RefreshLinkedProfileAsync();
+        return !IsLinkedProfile || linkedResolutionValid;
+    }
+
     /// <summary>
     /// Applies a draft to the inputs without triggering a save per property change,
     /// then recalculates once.
@@ -551,8 +557,7 @@ public abstract partial class CalculatorViewModelBase<TDraft> : ObservableObject
 
     private async Task<bool> SavePlanCoreAsync(string planName)
     {
-        await RefreshLinkedProfileAsync();
-        if (IsLinkedProfile && !linkedResolutionValid)
+        if (!await RefreshLinkedProfileAndValidateAsync())
         {
             return false;
         }
@@ -602,8 +607,7 @@ public abstract partial class CalculatorViewModelBase<TDraft> : ObservableObject
     [RelayCommand]
     private async Task ExportAsync()
     {
-        await RefreshLinkedProfileAsync();
-        if (IsLinkedProfile && !linkedResolutionValid)
+        if (!await RefreshLinkedProfileAndValidateAsync())
         {
             ExportStatusMessage = "Fix the linked Profile data or unlink this scenario before exporting.";
             return;

@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using MyFireNumber.Core.Calculations;
 using MyFireNumber.Core.Presentation;
 using MyFireNumber.Services;
@@ -85,6 +86,29 @@ public abstract partial class FireNumberViewModelBase<TDraft> : CalculatorViewMo
 
     [ObservableProperty]
     public partial string ProjectionSummary { get; set; } = string.Empty;
+
+    private static readonly IRelayCommand NoBaselineCommand = new RelayCommand(static () => { });
+    private static readonly IAsyncRelayCommand NoAsyncBaselineCommand = new AsyncRelayCommand(static () => Task.CompletedTask);
+
+    public virtual bool HasPinnedBaseline => false;
+
+    public virtual bool HasNoPinnedBaseline => true;
+
+    public virtual string BaselineActionText => "Pin current inputs";
+
+    public virtual string BaselineFireAgeText => string.Empty;
+
+    public virtual string BaselineFireNumberText => string.Empty;
+
+    public virtual string BaselineAssumptionsText => string.Empty;
+
+    public virtual string BaselineAgeComparisonText => "Pin a baseline to compare projected FIRE age.";
+
+    public virtual string BaselineTargetComparisonText => "Pin a baseline to compare the target balance.";
+
+    public virtual IAsyncRelayCommand PinBaselineCommand => NoAsyncBaselineCommand;
+
+    public virtual IRelayCommand ClearBaselineCommand => NoBaselineCommand;
 
     [ObservableProperty]
     public partial string LeanStatusText { get; set; } = string.Empty;

@@ -114,6 +114,22 @@ public interface IFireNumberViewModel : ICalculatorViewModel
 
     string ProjectionChartDescription { get; }
 
+    bool HasPinnedBaseline { get; }
+
+    bool HasNoPinnedBaseline { get; }
+
+    string BaselineActionText { get; }
+
+    string BaselineFireAgeText { get; }
+
+    string BaselineFireNumberText { get; }
+
+    string BaselineAssumptionsText { get; }
+
+    string BaselineAgeComparisonText { get; }
+
+    string BaselineTargetComparisonText { get; }
+
     TimeSpan ChartAnimationsSpeed { get; }
 
     IRelayCommand ResetDefaultsCommand { get; }
@@ -123,4 +139,8 @@ public interface IFireNumberViewModel : ICalculatorViewModel
     IAsyncRelayCommand SavePlanAndCloseCommand { get; }
 
     IAsyncRelayCommand ExportCommand { get; }
+
+    IAsyncRelayCommand PinBaselineCommand { get; }
+
+    IRelayCommand ClearBaselineCommand { get; }
 }

@@ -33,3 +33,19 @@ Each calculator has typed versioned drafts, automatic local save/restore, reset 
 defaults, named-plan save/update, LiveCharts projection text alternatives,
 calculator-specific educational copy, and an Open XML export verified by the
 native test suite.
+
+## Standard FIRE pinned baseline
+
+Standard FIRE can hold one in-memory snapshot of the current inputs and results.
+Replace it to capture a new baseline, or clear it; changing the active inputs does
+not alter the pinned snapshot. The comparison uses the existing Standard FIRE
+calculation only and reports projected FIRE age and target balance against the
+baseline. Ages are compared at the calculator's 0.1-year precision and balances at
+whole-dollar precision. If either scenario cannot reach FIRE, the comparison says
+so instead of displaying an infinite age or inventing a numeric difference.
+
+The snapshot remains local to the open calculator page/view model and is not
+written to named plans, profiles, linked scenarios, shared URLs, or workbook
+exports. Shared parity expectations for unchanged, rounded, changed, and
+unreachable cases are in
+`shared/parity/standard-fire-baseline-cases.json`.

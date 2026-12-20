@@ -195,6 +195,64 @@
                 <Label Text="{Binding ProjectionSummary}" Style="{StaticResource CalculatorSupportingText}" />
             </VerticalStackLayout>
 
+            <Border IsVisible="{Binding IsStandardFire}"
+                    Padding="{StaticResource CardPadding}"
+                    Background="{AppThemeBinding Light={StaticResource SurfaceCardLight}, Dark={StaticResource SurfaceCardDark}}"
+                    Stroke="{AppThemeBinding Light={StaticResource BorderSubtleLight}, Dark={StaticResource BorderSubtleDark}}"
+                    StrokeShape="RoundRectangle 8">
+                <VerticalStackLayout Spacing="{StaticResource SpaceMd}">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceSm}">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Pinned baseline" Style="{StaticResource CalculatorSectionHeading}" />
+                            <Label Text="Freeze this Standard FIRE snapshot, then compare projected age and target balance while exploring changes."
+                                   Style="{StaticResource CalculatorSupportingText}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1"
+                                Text="{Binding BaselineActionText}"
+                                Command="{Binding PinBaselineCommand}"
+                                SemanticProperties.Description="{Binding BaselineActionText}" />
+                    </Grid>
+                    <Label IsVisible="{Binding HasPinnedBaseline}"
+                           Text="Baseline FIRE age"
+                           FontAttributes="Bold" />
+                    <Label IsVisible="{Binding HasPinnedBaseline}"
+                           Text="{Binding BaselineFireAgeText}"
+                           Style="{StaticResource CalculatorSupportingText}" />
+                    <Label IsVisible="{Binding HasPinnedBaseline}"
+                           Text="Baseline target balance (today's dollars)"
+                           FontAttributes="Bold" />
+                    <Label IsVisible="{Binding HasPinnedBaseline}"
+                           Text="{Binding BaselineFireNumberText}"
+                           Style="{StaticResource CalculatorSupportingText}" />
+                    <Label IsVisible="{Binding HasPinnedBaseline}"
+                           Text="Frozen assumptions"
+                           FontAttributes="Bold" />
+                    <Label IsVisible="{Binding HasPinnedBaseline}"
+                           Text="{Binding BaselineAssumptionsText}"
+                           Style="{StaticResource CalculatorSupportingText}" />
+                    <VerticalStackLayout IsVisible="{Binding HasPinnedBaseline}" Spacing="4">
+                        <Label Text="Current inputs compared with baseline" FontAttributes="Bold" />
+                        <Label Text="{Binding BaselineAgeComparisonText}"
+                               Style="{StaticResource CalculatorSupportingText}"
+                               SemanticProperties.Description="{Binding BaselineAgeComparisonText}" />
+                        <Label Text="{Binding BaselineTargetComparisonText}"
+                               Style="{StaticResource CalculatorSupportingText}"
+                               SemanticProperties.Description="{Binding BaselineTargetComparisonText}" />
+                        <Label Text="Ages use 0.1-year rounding and balances use whole dollars. This snapshot stays in memory on this page only; it is not included in saved plans, shared scenarios, or workbook exports."
+                               Style="{StaticResource CalculatorSupportingText}" />
+                    </VerticalStackLayout>
+                    <Button IsVisible="{Binding HasPinnedBaseline}"
+                            Text="Clear baseline"
+                            Command="{Binding ClearBaselineCommand}"
+                            Background="{StaticResource Secondary}"
+                            TextColor="{StaticResource PrimaryDarkText}"
+                            SemanticProperties.Description="Clear the pinned Standard FIRE baseline." />
+                    <Label IsVisible="{Binding HasNoPinnedBaseline}"
+                           Text="Pin a baseline to keep a local reference while you explore other inputs."
+                           Style="{StaticResource CalculatorSupportingText}" />
+                </VerticalStackLayout>
+            </Border>
+
             <VerticalStackLayout Spacing="{StaticResource SpaceSm}">
                 <Label Text="{Binding ProjectionTitle}" Style="{StaticResource CalculatorSectionHeading}" />
                 <controls:InteractiveCartesianChartView Series="{Binding ProjectionSeries}"
