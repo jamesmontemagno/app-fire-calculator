@@ -88,6 +88,7 @@ public abstract partial class FireNumberViewModelBase<TDraft> : CalculatorViewMo
     public partial string ProjectionSummary { get; set; } = string.Empty;
 
     private static readonly IRelayCommand NoBaselineCommand = new RelayCommand(static () => { });
+    private static readonly IAsyncRelayCommand NoAsyncBaselineCommand = new AsyncRelayCommand(static () => Task.CompletedTask);
 
     public virtual bool HasPinnedBaseline => false;
 
@@ -105,7 +106,7 @@ public abstract partial class FireNumberViewModelBase<TDraft> : CalculatorViewMo
 
     public virtual string BaselineTargetComparisonText => "Pin a baseline to compare the target balance.";
 
-    public virtual IRelayCommand PinBaselineCommand => NoBaselineCommand;
+    public virtual IAsyncRelayCommand PinBaselineCommand => NoAsyncBaselineCommand;
 
     public virtual IRelayCommand ClearBaselineCommand => NoBaselineCommand;
 

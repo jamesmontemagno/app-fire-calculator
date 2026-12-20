@@ -41,7 +41,7 @@ public sealed class StandardFireViewModel : FireNumberViewModelBase<StandardFire
 
     public override string BaselineTargetComparisonText => baselineTargetComparisonText;
 
-    public override IRelayCommand PinBaselineCommand { get; }
+    public override IAsyncRelayCommand PinBaselineCommand { get; }
 
     public override IRelayCommand ClearBaselineCommand { get; }
 
@@ -51,7 +51,7 @@ public sealed class StandardFireViewModel : FireNumberViewModelBase<StandardFire
         : base(services)
     {
         this.exportService = exportService;
-        PinBaselineCommand = new RelayCommand(PinBaseline);
+        PinBaselineCommand = new AsyncRelayCommand(PinBaselineAsync);
         ClearBaselineCommand = new RelayCommand(ClearBaseline);
     }
 
@@ -96,8 +96,13 @@ public sealed class StandardFireViewModel : FireNumberViewModelBase<StandardFire
         return base.BuildProjectionSummary(result);
     }
 
-    private void PinBaseline()
+    private async Task PinBaselineAsync()
     {
+        if (!await RefreshLinkedProfileAndValidateAsync())
+        {
+            return;
+        }
+
         if (!TryBuildDraft(out var draft))
         {
             return;

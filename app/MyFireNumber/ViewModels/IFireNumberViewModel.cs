@@ -140,7 +140,7 @@ public interface IFireNumberViewModel : ICalculatorViewModel
 
     IAsyncRelayCommand ExportCommand { get; }
 
-    IRelayCommand PinBaselineCommand { get; }
+    IAsyncRelayCommand PinBaselineCommand { get; }
 
     IRelayCommand ClearBaselineCommand { get; }
 }
