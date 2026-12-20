@@ -1,0 +1,115 @@
+{
+  "cases": [
+    {
+      "id": "standard-fire-baseline-unchanged-rounded",
+      "description": "Pinning and comparing the same inputs preserves age and whole-dollar target rounding.",
+      "derivation": "The target is 48001 / 0.037 = 1297324.3243..., rounded to $1,297,324. With inflation-escalated contributions, real return is 1.07/1.03 - 1 = 0.0388349514563 and years = ln((24000 + target*realReturn)/(24000 + 100000*realReturn))/ln(1+realReturn) = 25.7526676671, so age 30 + years rounds to 55.8. Both sides use identical inputs, so both comparison deltas are zero.",
+      "baseline": {
+        "currentAge": 30,
+        "retirementAge": 55,
+        "currentSavings": 100000,
+        "annualContribution": 24000,
+        "annualIncome": 72000,
+        "expectedReturn": 0.07,
+        "inflationRate": 0.03,
+        "withdrawalRate": 0.037,
+        "annualExpenses": 48001,
+        "contributionGrowth": "inflation"
+      },
+      "scenario": {
+        "currentAge": 30,
+        "retirementAge": 55,
+        "currentSavings": 100000,
+        "annualContribution": 24000,
+        "annualIncome": 72000,
+        "expectedReturn": 0.07,
+        "inflationRate": 0.03,
+        "withdrawalRate": 0.037,
+        "annualExpenses": 48001,
+        "contributionGrowth": "inflation"
+      },
+      "expected": {
+        "baselineFireAge": 55.8,
+        "baselineTargetBalance": 1297324,
+        "scenarioFireAge": 55.8,
+        "scenarioTargetBalance": 1297324,
+        "fireAgeDelta": 0,
+        "targetBalanceDelta": 0
+      }
+    },
+    {
+      "id": "standard-fire-baseline-spending-contribution-return-changed",
+      "description": "Higher spending, contributions, and returns produce independently derived current results against the default baseline.",
+      "derivation": "Baseline uses the shipped defaults: target 48000/0.04 = $1,200,000 and real return 1.07/1.03 - 1 = 0.0388349514563; the closed-form years are 24.3838964605, giving age 54.4. Scenario target is 52345/0.038 = $1,377,500. Its real return is 1.081/1.031 - 1 = 0.0484966052376; years = ln((36001 + target*realReturn)/(36001 + 100000*realReturn))/ln(1+realReturn) = 19.4882533654, giving age 49.5. Subtracting the already rounded displayed values gives an age change of -4.9 years and target change of +$177,500.",
+      "baseline": {
+        "currentAge": 30,
+        "retirementAge": 55,
+        "currentSavings": 100000,
+        "annualContribution": 24000,
+        "annualIncome": 72000,
+        "expectedReturn": 0.07,
+        "inflationRate": 0.03,
+        "withdrawalRate": 0.04,
+        "annualExpenses": 48000,
+        "contributionGrowth": "inflation"
+      },
+      "scenario": {
+        "currentAge": 30,
+        "retirementAge": 55,
+        "currentSavings": 100000,
+        "annualContribution": 36001,
+        "annualIncome": 72000,
+        "expectedReturn": 0.081,
+        "inflationRate": 0.031,
+        "withdrawalRate": 0.038,
+        "annualExpenses": 52345,
+        "contributionGrowth": "inflation"
+      },
+      "expected": {
+        "baselineFireAge": 54.4,
+        "baselineTargetBalance": 1200000,
+        "scenarioFireAge": 49.5,
+        "scenarioTargetBalance": 1377500,
+        "fireAgeDelta": -4.9,
+        "targetBalanceDelta": 177500
+      }
+    },
+    {
+      "id": "standard-fire-baseline-scenario-unreachable",
+      "description": "A pinned reachable baseline remains comparable when the current assumptions make FIRE unreachable.",
+      "derivation": "Baseline is the shipped case and reaches age 54.4 with a $1,200,000 target. In the scenario contributions are zero and real return is 1.02/1.05 - 1 < 0; the $100,000 portfolio declines in today's dollars and can never reach the $1,200,000 target. The current age change is therefore not a finite number; the target balance remains unchanged.",
+      "baseline": {
+        "currentAge": 30,
+        "retirementAge": 55,
+        "currentSavings": 100000,
+        "annualContribution": 24000,
+        "annualIncome": 72000,
+        "expectedReturn": 0.07,
+        "inflationRate": 0.03,
+        "withdrawalRate": 0.04,
+        "annualExpenses": 48000,
+        "contributionGrowth": "inflation"
+      },
+      "scenario": {
+        "currentAge": 30,
+        "retirementAge": 55,
+        "currentSavings": 100000,
+        "annualContribution": 0,
+        "annualIncome": 72000,
+        "expectedReturn": 0.02,
+        "inflationRate": 0.05,
+        "withdrawalRate": 0.04,
+        "annualExpenses": 48000,
+        "contributionGrowth": "inflation"
+      },
+      "expected": {
+        "baselineFireAge": 54.4,
+        "baselineTargetBalance": 1200000,
+        "scenarioFireAge": "Infinity",
+        "scenarioTargetBalance": 1200000,
+        "fireAgeDelta": null,
+        "targetBalanceDelta": 0
+      }
+    }
+  ]
+}
